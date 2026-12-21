@@ -1,0 +1,14 @@
+[package]
+name = "ezncz-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license.workspace = true
+description = "Index and read Netcad NCZ drawings, geometry and GIS metadata"
+readme = "../../README.md"
+
+[dependencies]
+encoding_rs = "0.8"
+roxmltree = "0.21"
+serde.workspace = true

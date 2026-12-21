@@ -1,0 +1,17 @@
+[package]
+name = "ezncz-wasm"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+license.workspace = true
+description = "WebAssembly bindings for ezncz"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+ezncz-core.workspace = true
+serde_json.workspace = true
+wasm-bindgen = "0.2"

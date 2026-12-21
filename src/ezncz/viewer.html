@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>@@TITLE@@ · ezncz</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:14px system-ui,sans-serif;color:#172d39;background:#f3f6f8;display:grid;height:100dvh;grid-template-rows:auto 1fr auto}
+header,footer,nav,.row,label{display:flex;align-items:center;gap:12px}
+header,footer{background:white;padding:14px 20px;border-bottom:1px solid #dce3e7}
+header b{font-size:20px;color:#126d68;letter-spacing:-1px}
+h1{font-size:15px;font-weight:600;line-height:24px;margin:0;padding-left:16px;border-left:1px solid #c4d1d6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header small{margin-left:auto;white-space:nowrap}
+main{display:grid;grid-template-columns:276px 1fr;min-height:0}
+aside{background:#fff;border-right:1px solid #dce3e7;display:flex;flex-direction:column;min-height:0}
+h2{font-size:14px;margin:0;margin-right:auto}
+small,#coords{color:#556e7b;font-size:12px;font-variant-numeric:tabular-nums}
+button,input{font:inherit;accent-color:#09695f}
+button{color:inherit;border:1px solid #cddae0;background:white;border-radius:5px;padding:4px 9px;cursor:pointer}
+button:hover{background:#e4f2f1}
+#find{display:flex;margin:16px 14px 0;gap:6px}
+#find input{min-width:0;width:100%;padding:9px 10px;border:1px solid #ccd9df;border-radius:6px}
+#find button{background:#e7f3f0;padding:4px 10px}
+#hits{margin:6px 16px 0}
+#hits:empty{display:none}
+#inspector{margin-top:auto;background:#f6f9fa;border-top:1px solid #dce3e7;padding:14px 16px;overflow:auto;flex-shrink:0;max-height:40%}
+#inspector .row{margin:0 0 8px}
+#object{color:#09695f;overflow-wrap:anywhere;white-space:pre-wrap}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 12px;font-size:12px;margin:8px 0 0}
+dt{color:#556e7b}
+dd{margin:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+aside button{font-size:12px;border:none;padding:2px;color:#09695f;font-weight:600}
+.row{margin:20px 16px 14px}
+#search{padding:9px 12px;margin:0 14px 10px;border:1px solid #ccd9df;border-radius:6px}
+#layers{overflow:auto;padding:0 8px 8px}
+label{cursor:pointer;padding:8px 7px;gap:8px;border-radius:4px;font-size:13px}
+label:hover{background:#f1f6f7}
+label span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+label i{height:3px;width:15px;flex:none}
+label small{margin-left:auto}
+label input:not(:checked)~span{color:#778d98}
+[hidden]{display:none!important}
+section{position:relative;overflow:hidden;min-width:0;background:white}
+svg{height:100%;width:100%;position:absolute;inset:0;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+svg:active{cursor:grabbing}
+svg [data-record]{pointer-events:visiblePainted}
+svg :is([data-record],.selected) :is(path,rect,circle){vector-effect:non-scaling-stroke}
+svg [data-record]:hover,svg .selected{color:#d50062;stroke:#d50062;stroke-width:2.5}
+svg .selected,svg .selected *{pointer-events:none}
+svg .selected[data-vertices] path[d$=Z]{fill:#d50062;fill-opacity:.09}
+svg .selected :is(path,rect,circle){stroke:#d50062}
+svg .selected text{fill:#d50062}
+nav{position:absolute;right:18px;top:16px;gap:5px;background:#fff;padding:4px;box-shadow:0 2px 12px #17354220;border-radius:8px}
+nav button{font-size:16px;border:none;min-width:32px;height:32px}
+nav #fit{font-size:13px}
+#zoom{min-width:48px;font-size:12px;text-align:center}
+footer{border-top:1px solid #dce3e7;padding:11px 18px;font-size:12px;gap:18px}
+#coords{margin-left:auto;white-space:nowrap;font-family:monospace}
+#detail{padding:0;border:0;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#09695f}
+#detail:disabled{cursor:default;background:none}
+#toggle{display:none}
+@media(max-width:760px){
+ main{grid-template-columns:1fr}#toggle{display:block}header small,footer>small{display:none}
+ aside{position:fixed;z-index:1;top:60px;bottom:40px;width:255px;box-shadow:4px 4px 14px #17354220}
+ aside:not(.open){display:none}footer{gap:8px}#coords{font-size:10px}
+}
+</style>
+</head>
+<body>
+<header><b>ezncz</b><h1>@@TITLE@@</h1><small>Netcad @@VERSION@@</small><button id="toggle">Layers</button></header>
+<main>
+<aside>
+<form id="find" role="search"><input id="query" type="search" aria-label="Find an object by text, label or key" placeholder="Text, label or GIS key"><button type="submit" title="Find next visible object">Find</button></form>
+<small id="hits" role="status"></small>
+<div class="row"><h2>Layers <small>@@NUM_LAYERS@@</small></h2><button id="all">All</button><button id="none">None</button></div>
+<input id="search" type="search" aria-label="Filter layers" placeholder="Filter layers">
+<div id="layers">@@LAYERS@@</div>
+<div id="inspector" hidden>
+<div class="row"><h2>Selected object</h2><button id="clear" aria-label="Clear selection">Clear</button></div>
+<strong id="object"></strong><dl id="properties"></dl>
+</div>
+</aside>
+<section aria-label="NCZ preview">
+@@DRAWING@@
+<nav aria-label="View">
+<button id="out" aria-label="Zoom out">−</button><span id="zoom">100%</span>
+<button id="in" aria-label="Zoom in">+</button><button id="fit">Fit</button>
+</nav>
+</section>
+</main>
+<footer><small>@@COUNT@@ records</small><button id="detail" disabled>Drag to pan · Scroll to zoom · Click to inspect</button><span id="coords">E / N</span></footer>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const drawing = document.querySelector("svg");
+const frame = drawing.viewBox.baseVal;
+const w = frame.width, h = frame.height;
+const scale = +drawing.dataset.scale, x0 = +drawing.dataset.x, y0 = +drawing.dataset.y;
+const layers = Array.from(document.querySelectorAll("#layers input"));
+function update(input) {
+  const layer = $("layer-" + input.value);
+  layer.style.display = input.checked ? "" : "none";
+  if (selected && layer.contains(selected) && !input.checked) selectRecord(null);
+  resetSearch();
+}
+layers.forEach(box => box.addEventListener("change", () => update(box)));
+$("search").oninput = () => {
+  const query = fold($("search").value);
+  layers.forEach(box => box.parentNode.hidden = !fold(box.parentNode.querySelector("span").textContent).includes(query));
+};
+for (const key of ["all","none"]) {
+  $(key).onclick = () => layers.forEach(box => {
+    if (!box.parentNode.hidden) {
+      box.checked = key === "all";
+      update(box);
+    }
+  });
+}
+$("toggle").onclick = () => document.querySelector("aside").classList.toggle("open");
+function view(x,y,width) {
+  frame.x=x; frame.y=y; frame.width=width; frame.height=width*h/w;
+  $("zoom").textContent = Math.round(100*w/width)+"%";
+}
+function zoom(factor, x=frame.x+frame.width/2, y=frame.y+frame.height/2) {
+  const ratio = Math.min(w*4,Math.max(w/512,frame.width/factor))/frame.width;
+  view(x-(x-frame.x)*ratio,y-(y-frame.y)*ratio,frame.width*ratio);
+}
+function cursor(event) {
+  return new DOMPoint(event.clientX,event.clientY).matrixTransform(drawing.getScreenCTM().inverse());
+}
+$("fit").onclick = () => view(0,0,w);
+$("in").onclick = () => zoom(1.45);
+$("out").onclick = () => zoom(1/1.45);
+drawing.addEventListener("wheel", event => {
+  event.preventDefault();
+  const p = cursor(event);
+  zoom(Math.exp(-Math.sign(event.deltaY)*0.17),p.x,p.y);
+},{passive:false});
+let drag = null, selected = null;
+drawing.onpointerdown = event => {
+  if (event.button !== 0 || !event.isPrimary) return;
+  drag = {at:cursor(event),x:event.clientX,y:event.clientY,record:event.target.closest("[data-record]")};
+  drawing.setPointerCapture(event.pointerId);
+};
+drawing.onpointermove = event => {
+  if (!event.isPrimary) return;
+  const p=cursor(event);
+  if (drag) view(frame.x+drag.at.x-p.x,frame.y+drag.at.y-p.y,frame.width);
+  $("coords").textContent="E "+(x0+p.x/scale).toFixed(3)+"  N "+(y0-p.y/scale).toFixed(3);
+};
+drawing.onpointerup = event => {
+  if (!event.isPrimary) return;
+  if (drag && Math.hypot(event.clientX-drag.x,event.clientY-drag.y)<4) {
+    selectRecord(drag.record);
+  }
+  drag = null;
+};
+drawing.onlostpointercapture = drawing.onpointercancel = () => drag=null;
+
+const sidebar = document.querySelector("aside");
+const defaultDetail = $("detail").textContent;
+let highlight = null;
+function selectRecord(record) {
+  highlight?.remove();
+  highlight = null;
+  selected = record;
+  $("inspector").hidden = !record;
+  $("detail").disabled = !record;
+  $("properties").replaceChildren();
+  if (!record) {
+    $("detail").textContent = defaultDetail;
+    return;
+  }
+  // Draw the outline above overlapping layers, keeping the hit order intact.
+  highlight = record.cloneNode(true);
+  highlight.removeAttribute("data-record");
+  highlight.setAttribute("aria-hidden","true");
+  highlight.classList.add("selected");
+  drawing.append(highlight);
+  const id = record.closest("[id^=layer-]").id.slice(6);
+  const name = layers.find(box=>box.value===id).parentNode.querySelector("span").textContent;
+  const d = record.dataset;
+  $("object").textContent = d.info;
+  $("detail").textContent = name+" · "+d.info+" · #"+d.record;
+  const fields = [
+    ["Layer",name], ["GIS class", d.class], ["Key",d.key],
+    ["First E / N",d.xy], ["Vertices",d.vertices], ["Radius",d.radius],
+    ["Length (XY)",d.length], ["Area (XY)",d.area], ["Path value",d.value],
+    ["Record","#"+d.record+" · byte "+d.offset]
+  ];
+  for (const [key,value] of fields) {
+    if (!value) continue;
+    const dt = document.createElement("dt"), dd = document.createElement("dd");
+    dt.textContent = key;
+    dd.textContent = value;
+    $("properties").append(dt,dd);
+  }
+}
+$("clear").onclick = () => selectRecord(null);
+$("detail").onclick = () => sidebar.classList.add("open");
+document.addEventListener("keydown",event => {
+  if (event.key==="Escape") { selectRecord(null); sidebar.classList.remove("open"); }
+});
+
+let matches = null, current = -1;
+function resetSearch() {
+  matches = null;
+  current = -1;
+  $("hits").textContent = "";
+}
+const fold = s => s.normalize("NFKD").toLowerCase().replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i");
+$("query").oninput = resetSearch;
+$("find").onsubmit = event => {
+  event.preventDefault();
+  const query = fold($("query").value.trim());
+  if (!query) return;
+  if (!matches) {
+    matches = [];
+    for (const group of drawing.querySelectorAll("g[id^=layer-]")) {
+      if (group.style.display==="none") continue;
+      for (const record of group.children) {
+        const d = record.dataset;
+        if (fold([d.info,d.class,d.key].join(" ")).includes(query)) matches.push(record);
+      }
+    }
+  }
+  if (!matches.length) {
+    $("hits").textContent = "No matches on visible layers";
+    return;
+  }
+  current=(current+1)%matches.length;
+  $("hits").textContent=(current+1)+" of "+matches.length+" · Find again for next";
+  const record = matches[current];
+  selectRecord(record);
+  const b = record.getBBox();
+  const width=Math.min(w,Math.max(w/12,1.7*b.width,1.7*b.height*w/h));
+  view(b.x+b.width/2-width/2,b.y+b.height/2-width*h/w/2,width);
+  sidebar.classList.remove("open");
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,459 @@
+[
+  {
+    "name": "turkiye.NCZ",
+    "source": "https://raw.githubusercontent.com/turkerakbulut/Tutorial.NCZ.Reader/9603f2a42a903cc3aa44b7658e09a38ee2fb04fb/Tutorial.NCZ.Reader/Data/turkiye.NCZ",
+    "page": "https://github.com/turkerakbulut/Tutorial.NCZ.Reader/blob/9603f2a42a903cc3aa44b7658e09a38ee2fb04fb/Tutorial.NCZ.Reader/Data/turkiye.NCZ",
+    "sha256": "0ebff264104cf1e1bf8d3aa86ad01a60a6b043f2d99b56c488571f6e618c4e58",
+    "bytes": 724976,
+    "version": "5.1.0.938N",
+    "layers": 51,
+    "blocks": 2706,
+    "raw_geometry": 2667,
+    "smart_extensions": 0,
+    "definitions": 0,
+    "members": 0,
+    "gis": 1196,
+    "model": {
+      "LINE": 582,
+      "POINT": 820,
+      "POLYGON": 68,
+      "POLYLINE": 298,
+      "SYMBOL": 682,
+      "TEXT": 217
+    },
+    "diagnostics": [
+      "count_mismatch"
+    ]
+  },
+  {
+    "name": "ornek_100.ncz",
+    "source": "https://raw.githubusercontent.com/samethcan/netcad-araclari/93295f31004bf45e327634bbea34029508b5a52f/tests/fixtures/ornek_100.ncz",
+    "page": "https://github.com/samethcan/netcad-araclari/blob/93295f31004bf45e327634bbea34029508b5a52f/tests/fixtures/ornek_100.ncz",
+    "sha256": "c2fa78d1693e91390f1586fd90dac5a6f7bada47fac5306a9a8961f2778d1237",
+    "bytes": 79916,
+    "version": "8.5.6.1095",
+    "synthetic": true,
+    "layers": 3,
+    "blocks": 38,
+    "raw_geometry": 12,
+    "smart_extensions": 0,
+    "definitions": 0,
+    "members": 0,
+    "gis": 0,
+    "model": {
+      "POINT": 8,
+      "POLYGON": 3
+    },
+    "diagnostics": []
+  },
+  {
+    "name": "ornek_imar_projesi.ncz",
+    "source": "https://raw.githubusercontent.com/MustafaBugraBEKDEMiR/cad-ncz-viewer/730c772da4ca137d620b42f67d10fc16fb40fed3/samples/ornek_imar_projesi.ncz",
+    "page": "https://github.com/MustafaBugraBEKDEMiR/cad-ncz-viewer/blob/730c772da4ca137d620b42f67d10fc16fb40fed3/samples/ornek_imar_projesi.ncz",
+    "sha256": "0e6fbfc0416f07b3d353b9e82f529c04863ecd9f7fec7a312e4890f0bb8be42d",
+    "bytes": 35426,
+    "version": "5.2.0.1000-SAMPLE",
+    "synthetic": true,
+    "layers": 10,
+    "blocks": 134,
+    "raw_geometry": 128,
+    "smart_extensions": 0,
+    "definitions": 0,
+    "members": 0,
+    "gis": 19,
+    "model": {
+      "ARC": 2,
+      "CIRCLE": 5,
+      "LINE": 40,
+      "POINT": 10,
+      "POLYGON": 19,
+      "POLYLINE": 7,
+      "SYMBOL": 11,
+      "TEXT": 34
+    },
+    "diagnostics": [
+      "short_layer_table"
+    ]
+  },
+  {
+    "name": "caykara1.ncz",
+    "source": "https://www.caykara.bel.tr/upload/files/ETAP1_GERI_DONUS_HARITASI.rar",
+    "page": "https://www.caykara.bel.tr/Duyuru/98/uzungolyenimahalle-mahallesi-golbasi-mevkii-i-etap-parselasyon-plani-ilani",
+    "archive_sha256": "7cef33999c1ab83d75e60527045d5c0334d7731f998622bdff1877cad74ff101",
+    "archive_bytes": 3318082,
+    "member": "ETAP1_GERI_DONUS_HARITASI.NCZ",
+    "sha256": "3e9f9bfd63f7e244c72c024941389a6c080ee543eb8705e790d7042c1f36bafb",
+    "bytes": 19425691,
+    "version": "8.5.0.1654",
+    "layers": 26,
+    "blocks": 166658,
+    "raw_geometry": 164373,
+    "smart_extensions": 0,
+    "definitions": 1121,
+    "members": 160439,
+    "gis": 347,
+    "model": {
+      "LINE": 2782,
+      "POLYGON": 349,
+      "SYMBOL": 1,
+      "TEXT": 801
+    },
+    "diagnostics": [
+      "extreme_z"
+    ]
+  },
+  {
+    "name": "caykara2.ncz",
+    "source": "https://www.caykara.bel.tr/upload/files/ETAP1_PARSELASYON_PLANI.rar",
+    "page": "https://www.caykara.bel.tr/Duyuru/98/uzungolyenimahalle-mahallesi-golbasi-mevkii-i-etap-parselasyon-plani-ilani",
+    "archive_sha256": "c212888cd560750d624a69520e7d60b70482c7072ad0554f747b907d3237b787",
+    "archive_bytes": 3300564,
+    "member": "ETAP1_PARSELASYON_PLANI.NCZ",
+    "sha256": "1f4307bcc621204011772ab601f6c6390ce6d245051668e083a4a130589210df",
+    "bytes": 19365685,
+    "version": "8.5.0.1654",
+    "layers": 19,
+    "blocks": 165295,
+    "raw_geometry": 163014,
+    "smart_extensions": 0,
+    "definitions": 1121,
+    "members": 160439,
+    "gis": 407,
+    "model": {
+      "CIRCLE": 57,
+      "LINE": 1047,
+      "POLYGON": 613,
+      "POLYLINE": 4,
+      "SYMBOL": 1,
+      "TEXT": 852
+    },
+    "diagnostics": [
+      "extreme_z"
+    ]
+  },
+  {
+    "name": "highway.ncz",
+    "source": "https://raw.githubusercontent.com/emineeminesahin/HighwayProjectandExpropriationPlanonNetCAD/7eb8b89ae64e4c2cfcf8eca4e49ee12982de13d9/TASARIM%2814046068%29.NCZ",
+    "page": "https://github.com/emineeminesahin/HighwayProjectandExpropriationPlanonNetCAD/blob/7eb8b89ae64e4c2cfcf8eca4e49ee12982de13d9/TASARIM%2814046068%29.NCZ",
+    "sha256": "feb08b89e97c06b3962b483e0bb16b84819913c4a10d5fcc5cb0a4575127dc74",
+    "bytes": 32208172,
+    "version": "7.6.0.511",
+    "layers": 156,
+    "blocks": 197984,
+    "raw_geometry": 197127,
+    "smart_extensions": 0,
+    "definitions": 1,
+    "members": 27,
+    "gis": 25343,
+    "model": {
+      "ARC": 15,
+      "CIRCLE": 31,
+      "CLOTHOID": 2,
+      "CURVE": 1290,
+      "LINE": 36508,
+      "POINT": 65262,
+      "POLYGON": 13,
+      "POLYLINE": 739,
+      "RECTANGLE": 262,
+      "SYMBOL": 55,
+      "TEXT": 32792,
+      "TRIANGLE": 60131
+    },
+    "diagnostics": []
+  },
+  {
+    "name": "ktun208.ncz",
+    "source": "https://galileo.ktun.edu.tr/1205311/files/208.NCZ",
+    "page": "https://galileo.ktun.edu.tr/1205311/files/",
+    "sha256": "08071c03117bf6b569ffa04d132315bbafc13fdffc14594a81e21827bd9bbe9b",
+    "bytes": 60750,
+    "version": "7.6.0.295",
+    "layers": 7,
+    "blocks": 83,
+    "raw_geometry": 58,
+    "smart_extensions": 0,
+    "definitions": 0,
+    "members": 0,
+    "gis": 0,
+    "model": {
+      "LINE": 26,
+      "POINT": 30,
+      "TEXT": 2
+    },
+    "diagnostics": []
+  },
+  {
+    "name": "ktun211.ncz",
+    "source": "https://galileo.ktun.edu.tr/1205311/files/211.NCZ",
+    "page": "https://galileo.ktun.edu.tr/1205311/files/",
+    "sha256": "42bc1017d7e02b2ff880d096182996795958e8cc12abe20154d64dc9a8e60503",
+    "bytes": 487412,
+    "version": "7.6.0.295",
+    "layers": 9,
+    "blocks": 3604,
+    "raw_geometry": 3564,
+    "smart_extensions": 0,
+    "definitions": 0,
+    "members": 0,
+    "gis": 1735,
+    "model": {
+      "LINE": 2291,
+      "POINT": 1272,
+      "SYMBOL": 1
+    },
+    "diagnostics": []
+  },
+  {
+    "name": "ktun214.ncz",
+    "source": "https://galileo.ktun.edu.tr/1205311/files/214.NCZ",
+    "page": "https://galileo.ktun.edu.tr/1205311/files/",
+    "sha256": "ef84db3e12d4a91a2c45e77233d673912200e24b4ca6aac1c350c92db53e5665",
+    "bytes": 67011,
+    "version": "7.6.0.295",
+    "layers": 5,
+    "blocks": 138,
+    "raw_geometry": 111,
+    "smart_extensions": 0,
+    "definitions": 0,
+    "members": 0,
+    "gis": 3,
+    "model": {
+      "LINE": 52,
+      "POINT": 58,
+      "SYMBOL": 1
+    },
+    "diagnostics": []
+  },
+  {
+    "name": "paired1.ncz",
+    "source": "https://raw.githubusercontent.com/evrek4/ncz-forge/49a3bf7fc36bfb53ee901b7ecd8ad94a88e86daa/examples/103_11.NCZ",
+    "page": "https://github.com/evrek4/ncz-forge/blob/49a3bf7fc36bfb53ee901b7ecd8ad94a88e86daa/examples/103_11.NCZ",
+    "sha256": "3fc7c690ede837b97afb5b947d4734a924121ba4bbb89b1df805b153325b335c",
+    "bytes": 221424,
+    "version": "8.5.2.1027",
+    "layers": 47,
+    "blocks": 948,
+    "raw_geometry": 919,
+    "smart_extensions": 0,
+    "definitions": 0,
+    "members": 0,
+    "gis": 147,
+    "model": {
+      "CIRCLE": 1,
+      "LINE": 501,
+      "POINT": 19,
+      "POLYGON": 36,
+      "POLYLINE": 50,
+      "SYMBOL": 3,
+      "TABLE_ENTRY": 68,
+      "TEXT": 240
+    },
+    "diagnostics": [
+      "unplaced_table"
+    ],
+    "reference_dxf": {
+      "name": "paired1.dxf",
+      "source": "https://raw.githubusercontent.com/evrek4/ncz-forge/49a3bf7fc36bfb53ee901b7ecd8ad94a88e86daa/examples/103_11.dxf",
+      "bytes": 182846,
+      "sha256": "2ec30c55b694c02630be283527dee7382d358a3132d70ba807f97e78665160b1",
+      "last_saved_by": "ezdxf",
+      "note": "Third-party ezdxf output. Native Netcad provenance is unconfirmed."
+    }
+  },
+  {
+    "name": "parcel1.ncz",
+    "source": "https://raw.githubusercontent.com/tanersb/netcadScripts/4fae8dd9e493ca4066e1745767e66c4981c43209/netcad_nokta_to_txt_in_app/106-20%20DURUMHAR%C4%B0TASI.NCZ",
+    "page": "https://github.com/tanersb/netcadScripts/blob/4fae8dd9e493ca4066e1745767e66c4981c43209/netcad_nokta_to_txt_in_app/106-20%20DURUMHAR%C4%B0TASI.NCZ",
+    "sha256": "530ee8e49e0b8c7b16934f8041e9cefb2250afa7b99bc896689a74bd73d73c61",
+    "bytes": 189727,
+    "version": "5.2.0.1035",
+    "layers": 20,
+    "blocks": 224,
+    "raw_geometry": 188,
+    "smart_extensions": 0,
+    "definitions": 0,
+    "members": 0,
+    "gis": 0,
+    "model": {
+      "LINE": 63,
+      "POINT": 38,
+      "POLYGON": 7,
+      "POLYLINE": 1,
+      "RECTANGLE": 2,
+      "SYMBOL": 39,
+      "TEXT": 38
+    },
+    "diagnostics": [
+      "count_mismatch"
+    ]
+  },
+  {
+    "name": "parcel2.ncz",
+    "source": "https://raw.githubusercontent.com/tanersb/netcadScripts/4fae8dd9e493ca4066e1745767e66c4981c43209/netcad_nokta_to_txt_in_app/106-20%20%C4%B0FRAZ%20ED%C4%B0T.NCZ",
+    "page": "https://github.com/tanersb/netcadScripts/blob/4fae8dd9e493ca4066e1745767e66c4981c43209/netcad_nokta_to_txt_in_app/106-20%20%C4%B0FRAZ%20ED%C4%B0T.NCZ",
+    "sha256": "c69ec6a80f70e838fcd5ae539634636418a6d26003e8b0d277b3b87384919559",
+    "bytes": 239299,
+    "version": "5.2.0.1035",
+    "layers": 37,
+    "blocks": 539,
+    "raw_geometry": 502,
+    "smart_extensions": 0,
+    "definitions": 0,
+    "members": 0,
+    "gis": 226,
+    "model": {
+      "LINE": 113,
+      "POINT": 38,
+      "POLYGON": 7,
+      "POLYLINE": 1,
+      "SYMBOL": 2,
+      "TEXT": 341
+    },
+    "diagnostics": [
+      "count_mismatch"
+    ]
+  },
+  {
+    "name": "plan1.ncz",
+    "source": "https://www.demirozu.bel.tr/upload/duyurugaleri/t4JhDWjkb1Go5KJ.ncz",
+    "page": "https://www.demirozu.bel.tr/duyurular/bayburt-ili-demirozu-ilcesi-sirin-plan-tadilati-duyurusu",
+    "sha256": "d4748793b0382b18b761936fffdf890980ba02f33a8d8bb3455fdb79acb0f236",
+    "bytes": 1675670,
+    "version": "8.5.3.1063",
+    "layers": 110,
+    "blocks": 5569,
+    "raw_geometry": 5523,
+    "smart_extensions": 40,
+    "definitions": 0,
+    "members": 0,
+    "gis": 393,
+    "model": {
+      "ARC": 79,
+      "CIRCLE": 77,
+      "CURVE": 60,
+      "LINE": 3169,
+      "MAP_SHEET": 1,
+      "POINT": 1,
+      "POLYGON": 529,
+      "POLYLINE": 557,
+      "RECTANGLE": 2,
+      "SMART_OBJECT": 40,
+      "SYMBOL": 251,
+      "TEXT": 756
+    },
+    "diagnostics": [
+      "extreme_z"
+    ]
+  },
+  {
+    "name": "plan2.ncz",
+    "source": "https://demirozu.bel.tr/upload/duyurugaleri/Fu3j9j9cQB2toej.ncz",
+    "page": "https://demirozu.bel.tr/duyurular/bayburt-ili-demirozu-ilcesi-gunesli-mahallesi-plan-tadilati-duyurusu",
+    "sha256": "b3ff9a8e9c740295561fdcd9b35912c634643e14ff3117fe534c9143707ebc16",
+    "bytes": 597841,
+    "version": "8.5.3.1063",
+    "layers": 50,
+    "blocks": 2444,
+    "raw_geometry": 2411,
+    "smart_extensions": 188,
+    "definitions": 0,
+    "members": 0,
+    "gis": 195,
+    "model": {
+      "ARC": 222,
+      "LINE": 1065,
+      "MAP_SHEET": 1,
+      "POLYGON": 311,
+      "POLYLINE": 54,
+      "RECTANGLE": 2,
+      "SMART_OBJECT": 188,
+      "SYMBOL": 57,
+      "TEXT": 510
+    },
+    "diagnostics": []
+  },
+  {
+    "name": "transform1.ncz",
+    "source": "https://raw.githubusercontent.com/ezgiyamann/Geospatial-Data-Transformation-Netcad/b4e1c478e7feb99561a7aa02a6405a0a7c1a6b43/PROJE2.NCZ",
+    "page": "https://github.com/ezgiyamann/Geospatial-Data-Transformation-Netcad/blob/b4e1c478e7feb99561a7aa02a6405a0a7c1a6b43/PROJE2.NCZ",
+    "sha256": "42bc321365f99be8e599bdc1faaec9790bd4b255a6fc5bd07d01e64e509ceb3a",
+    "bytes": 90629,
+    "version": "8.5.2.1027",
+    "layers": 4,
+    "blocks": 126,
+    "raw_geometry": 97,
+    "smart_extensions": 0,
+    "definitions": 0,
+    "members": 0,
+    "gis": 0,
+    "model": {
+      "POINT": 48,
+      "SYMBOL": 48
+    },
+    "diagnostics": []
+  },
+  {
+    "name": "village1.ncz",
+    "source": "https://raw.githubusercontent.com/figennnnnnn/Netcad/46e37b68d6fb25222b14ef61a4ace5c98deea927/GONU%20KOYU/GONE_KOYU_PROJESI.NCZ",
+    "page": "https://github.com/figennnnnnn/Netcad/blob/46e37b68d6fb25222b14ef61a4ace5c98deea927/GONU%20KOYU/GONE_KOYU_PROJESI.NCZ",
+    "sha256": "1c4235902896d4d9b47c1ad8a2e898ea1ca436f77fa63c7ab44613be8d654c8e",
+    "bytes": 106181,
+    "version": "8.0.1.1687",
+    "layers": 4,
+    "blocks": 167,
+    "raw_geometry": 134,
+    "smart_extensions": 0,
+    "definitions": 0,
+    "members": 0,
+    "gis": 0,
+    "model": {
+      "POLYGON": 134
+    },
+    "diagnostics": []
+  },
+  {
+    "name": "village2.ncz",
+    "source": "https://raw.githubusercontent.com/figennnnnnn/Netcad/46e37b68d6fb25222b14ef61a4ace5c98deea927/GONU%20KOYU/GONU%20%28Katman%20Kaydet%29.NCZ",
+    "page": "https://github.com/figennnnnnn/Netcad/blob/46e37b68d6fb25222b14ef61a4ace5c98deea927/GONU%20KOYU/GONU%20%28Katman%20Kaydet%29.NCZ",
+    "sha256": "08aca5aa2eebfe1ceef0c6afc160cb74a9356ca57666c106263c98533d008934",
+    "bytes": 95475,
+    "version": "8.5.1.1828",
+    "layers": 1,
+    "blocks": 161,
+    "raw_geometry": 137,
+    "smart_extensions": 0,
+    "definitions": 2,
+    "members": 11,
+    "gis": 0,
+    "model": {
+      "POLYGON": 126
+    },
+    "diagnostics": []
+  },
+  {
+    "name": "village3.ncz",
+    "source": "https://raw.githubusercontent.com/figennnnnnn/Netcad/46e37b68d6fb25222b14ef61a4ace5c98deea927/GONU%20KOYU/GONU.NCZ",
+    "page": "https://github.com/figennnnnnn/Netcad/blob/46e37b68d6fb25222b14ef61a4ace5c98deea927/GONU%20KOYU/GONU.NCZ",
+    "sha256": "fee9150792a06e7d1b0e0a0c70c53f762739c35e354cd18af3e4aafbb6c55b36",
+    "bytes": 259773,
+    "version": "8.5.1.1828",
+    "layers": 53,
+    "blocks": 806,
+    "raw_geometry": 774,
+    "smart_extensions": 2,
+    "definitions": 2,
+    "members": 11,
+    "gis": 440,
+    "model": {
+      "CIRCLE": 58,
+      "LINE": 87,
+      "POINT": 309,
+      "POLYGON": 296,
+      "RECTANGLE": 4,
+      "SMART_OBJECT": 2,
+      "SYMBOL": 1,
+      "TEXT": 5
+    },
+    "diagnostics": []
+  }
+]
