@@ -72,6 +72,36 @@ fn read_line_in_cad_order_and_keep_raw_record() {
     assert!(doc.diagnostics.is_empty());
 }
 
+fn version(text: &str) -> Vec<u8> {
+    let mut b = block(25, 6 + text.len());
+    b[5] = text.len() as u8;
+    b[6..].copy_from_slice(text.as_bytes());
+    b
+}
+
+#[test]
+fn layer_display_state_is_bit_zero_for_8_x_producers() {
+    let mut table = layers();
+    table[18] = 0xfd;
+    table[47] = 0xfc;
+    // The version block follows the layer table in some files.
+    let read_layers = |v: &str| {
+        let data = [header(), table.clone(), version(v), line()].concat();
+        read(&data).unwrap().catalog.layers.clone()
+    };
+    for newer in ["8.5.1.1828", "8.0.1.1687"] {
+        let shown: Vec<_> = read_layers(newer).iter().map(|l| l.visible).collect();
+        assert_eq!(shown, [Some(true), Some(false)]);
+    }
+    for older in ["7.6.0.511", "5.2.0.1035", "5.1.0.938N"] {
+        assert!(read_layers(older).iter().all(|l| l.visible.is_none()));
+    }
+    let data = [header(), table.clone(), line()].concat();
+    let unnamed = read(&data).unwrap();
+    assert!(unnamed.catalog.layers.iter().all(|l| l.visible.is_none()));
+    assert_eq!(unnamed.catalog.layers[1].flags & 0xff, 0xfc);
+}
+
 #[test]
 fn type_seven_retains_stored_value_separately_from_xy_measurements() {
     let mut path = object(7, 113 + 3 * 24);

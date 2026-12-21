@@ -44,6 +44,8 @@ report = doc.to_dxf("drawing.dxf")
 print(report.written, report.skipped, report.approximations)
 ```
 
+`layer.visible` is the display state stored by 8.x producers and `None` where the file does not tell. Readers and exporters here keep every layer. See [the layer notes](docs/NCZ_FORMAT.md#header-and-layers) before hiding anything on it.
+
 Coordinates use **(easting, northing, elevation)** in the original drawing units. Angles are radians. The first two components are in CAD XY order. A polygon may close implicitly. Check `entity.closed` before joining its last vertex to its first.
 
 For type 7 paths, `length_xy` includes the closing edge of a polygon. Polygon `area_xy` is the absolute shoelace area in squared source units. Both measurements stay in the source plane even when exported to GIS. The separate `path_value` comes from the file. Its meaning is unconfirmed, including on cadastral layers.

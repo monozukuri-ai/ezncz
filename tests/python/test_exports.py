@@ -131,6 +131,37 @@ def test_style_palette_and_dash_pattern_in_dxf_and_svg(tmp_path):
     assert not dxf.audit().errors
 
 
+def test_fallback_palette_rows_and_unknown_indices():
+    from ezncz.styles import drawing_palette, palette
+
+    first = {i: palette(i) for i in range(1, 16)}
+    assert first[1] == (0, 0, 255) and first[5] == (255, 128, 0)
+    # Rows 1-5 of these columns are the first-row colour, darker by 36 a row.
+    for column in (1, 2, 3, 4, 5, 9, 10):
+        for row in range(1, 6):
+            factor = (255 - 36 * row) / 255
+            expected = tuple(round(v * factor) for v in first[column])
+            assert palette(16 * row + column) == expected
+    assert palette(17) == (0, 0, 219) and palette(66) == (0, 111, 0)
+    assert [palette(i) for i in (16, 32, 48, 64, 80)] == [
+        (v, v, v) for v in (0, 102, 153, 204, 255)
+    ]
+    # Shared by layers of several publishers.
+    assert palette(122) == (215, 28, 120) and palette(251) == (117, 192, 239)
+    # No entry: by layer (0), columns without evidence, pairs seen with one
+    # publisher only, and unseen indices.
+    assert [palette(i) for i in (0, 22, 23, 29, 43, 96, 153, 248)] == [None] * 8
+    assert palette(None) is None
+    # A drawing's own unambiguous layer colour takes precedence.
+    lex = bytearray(264)
+    pack_into("<I", lex, 4, 1)
+    lex[63:66] = bytes([1, 2, 3])
+    own = n.scan(drawing(layers("A"), meta("LEX.ST2", lex)))
+    assert own.layers[0].color_index == 4
+    assert drawing_palette(own.layers)[4] == (1, 2, 3)
+    assert drawing_palette(own.layers)[17] == (0, 0, 219)
+
+
 def test_dxf_dimensions_omissions_and_flattening(tmp_path):
     ezdxf = pytest.importorskip("ezdxf")
     out = tmp_path / "three.dxf"

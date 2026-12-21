@@ -228,6 +228,7 @@ impl Catalog {
         if metadata.symbol_libraries.is_empty() {
             metadata.symbol_libraries = libraries;
         }
+        layer::apply_visibility(&mut layers, header.version.as_deref());
         if let Some(ids) = metadata.named_blocks.get("LEX.ST2") {
             for &i in ids {
                 if let Err(e) = layer::apply_colors(blocks[i].view(&data), &mut layers) {

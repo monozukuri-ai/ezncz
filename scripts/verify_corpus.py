@@ -6,15 +6,17 @@ import argparse
 import gc
 import json
 import math
-from collections import Counter
+from collections import Counter, defaultdict
 from itertools import pairwise
 from pathlib import Path
 from struct import pack, unpack_from
 from tempfile import TemporaryDirectory
+from urllib.parse import urlsplit
 
 from fetch_corpus import DEFAULT_DIR, MANIFEST, check
 
 import ezncz
+from ezncz.styles import palette
 
 
 def bounds(points):
@@ -262,7 +264,58 @@ def check_dxf(doc, tally):
     tally.update({f"omitted_{k}": v for k, v in result.skipped.items()})
 
 
-def verify(row, directory, dxf):
+def check_layers(c, row, tally, colors):
+    # Producers from 8.0 on store the display state in bit 0 of the flags.
+    major = c.version.split(".")[0]
+    known = major.isdecimal() and int(major) >= 8
+    for layer in c.layers:
+        assert layer.visible == (bool(layer.flags & 1) if known else None)
+        assert not layer.flags & 2
+    tally["layers_hidden"] += sum(layer.visible is False for layer in c.layers)
+    tally["layers_undecided"] += sum(layer.visible is None for layer in c.layers)
+    # Drawings of one repository or site can share a layer template.
+    url = urlsplit(row["page"])
+    site = url.netloc.removeprefix("www.")
+    if site == "github.com":
+        site = "/".join([site, *url.path.split("/")[1:3]])
+    if not c.version.endswith("-SAMPLE"):
+        for layer in c.layers:
+            if layer.color_index and layer.rgb is not None:
+                colors[layer.color_index][layer.rgb].add(site)
+
+
+def check_palette(colors):
+    """Compare the fallback palette with the index/RGB pairs of all layer tables."""
+    first = {i: palette(i) for i in range(1, 17)}
+    exact = {i for i, found in colors.items() if palette(i) in found}
+    shades = {
+        16 * row + column: tuple(
+            round(v * (255 - 36 * row) / 255) for v in first[column]
+        )
+        for row in range(1, 6)
+        for column in (1, 2, 3, 4, 5, 9, 10)
+    }
+    grays = {32: 102, 48: 153, 64: 204, 80: 255}
+    assert all(palette(i) == rgb for i, rgb in shades.items())
+    assert all(palette(i) == (v, v, v) for i, v in grays.items())
+    assert exact >= first.keys() | grays.keys()
+    seen = exact & shades.keys()
+    assert len(seen) == 13
+    assert {i // 16 for i in seen} == {1, 2, 3, 4, 5}
+    assert {i % 16 for i in seen} == {1, 2, 3, 4, 5, 9, 10}
+    # Outside those rules, an entry is a color that two publishers share.
+    rule = first.keys() | shades.keys() | grays.keys() | {255}
+    shared = {
+        i
+        for i, found in colors.items()
+        if i not in rule and max(map(len, found.values())) >= 2
+    }
+    assert shared == {i for i in range(256) if palette(i)} - rule
+    assert all(len(colors[i][palette(i)]) >= 2 for i in shared)
+    return len(shared)
+
+
+def verify(row, directory, dxf, colors):
     path = directory / row["name"]
     check(path.read_bytes(), row)
     c = ezncz.scan(path)
@@ -294,6 +347,7 @@ def verify(row, directory, dxf):
     tally = Counter(
         files=1, model=len(doc), members=row["members"], gis=row["gis"], smart=special
     )
+    check_layers(c, row, tally, colors)
     round_xy = path.stem in {"caykara1", "caykara2"}
     check_space(doc, tally, round_xy=round_xy)
     check_references(c, tally, round_xy=round_xy)
@@ -319,12 +373,15 @@ def main():
     if set(args.names) - {r["name"] for r in rows}:
         parser.error("unknown fixture name, see tests/corpus.json")
     totals = Counter()
+    colors = defaultdict(lambda: defaultdict(set))
     for row in rows:
         if args.names and row["name"] not in args.names:
             continue
         print(row["name"], flush=True)
-        totals.update(verify(row, args.dir, args.dxf))
+        totals.update(verify(row, args.dir, args.dxf, colors))
         gc.collect()
+    if not args.names:
+        totals["palette_shared_colors"] = check_palette(colors)
     print(json.dumps(totals, indent=2, sort_keys=True))
 
 

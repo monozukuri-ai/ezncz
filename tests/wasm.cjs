@@ -29,6 +29,10 @@ try {
   );
   assert.equal(info.block_count, 11);
   assert.equal(info.layers[1].name, "PARSEL");
+  assert.deepEqual(
+    info.layers.map((l) => l.visible),
+    [false, true, false],
+  );
   assert.deepEqual(JSON.parse(c.recordJson(1)).geometry.points, [
     [10, 30, 1],
     [60, 50, 2],

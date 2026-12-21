@@ -76,6 +76,19 @@ def test_snapshot_and_public_api(tmp_path):
         n.readfile(file)
 
 
+def test_layer_display_state_for_8_x_producers():
+    # samples.layers() numbers the flags 252, 253, 254: bit 0 alternates.
+    shown = [layer.visible for layer in n.scan(example()).layers]
+    assert shown == [False, True, False]
+    for version in ("8.0.1.1687", "8.5.6.1095", "9.1.0.5"):
+        c = n.scan(drawing(layers("A", "B"), version=version))
+        assert [(x.flags, x.visible) for x in c.layers] == [(252, False), (253, True)]
+    # Older producers store the same word, but what bit 0 means is not known.
+    for version in ("7.6.0.511", "5.2.0.1035", "5.1.0.938N", "çizim"):
+        c = n.scan(drawing(layers("A", "B"), version=version))
+        assert [(x.flags, x.visible) for x in c.layers] == [(252, None), (253, None)]
+
+
 def test_long_names_text_and_repeated_endpoint():
     points = [(5, 3, 0), (0, 0, 1), (3, 7, 2)]
     doc = n.read(

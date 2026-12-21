@@ -19,7 +19,7 @@ Strings generally start with an unsigned byte length, followed by that many Wind
 | 6 | Layer table. |
 | 8 | Line pattern descriptions. |
 | 11, 12 | Font and symbol library names. |
-| 14 | Preview payload such as a BMP. Distinct from geometry type 14. |
+| 14 | Preview payload: a 24-bit BMP, a 32-bit BMP with premultiplied alpha or a PNG. Distinct from geometry type 14. |
 | 15, 16 | Start/end of a named definition. The name starts at +5. |
 | 21, 22 | Geometry. Kind 22 adds a 28-byte attribute reference. |
 | 23 | Model space boundary. |
@@ -47,7 +47,13 @@ Stored XY boxes can include padding, match single-precision rounded coordinates 
 
 Kind 6 has a u16 count at +16. From +18, entries are 29 bytes each. Relative to the entry, +0 is a u32 flags field, +4 starts the 21-byte name slot, +25 is a u16 color index and +27 is an additional u16 exposed as `line_style`. Its style semantics remain provisional. Layer IDs are zero-based indices. The artificial `5.2.0.1000-SAMPLE` uses a count at +5 with an exact total of `14 + 29 × count` bytes. Its final entry lacks both style words. This exception does not apply to ordinary 5.2 files.
 
-Named block `LEX.ST2` contains a count at +20 and 256-byte entries. RGB triples start at +79 with stride 256. Explicit layer RGB has priority. Entity palette lookup uses consistent color index/RGB pairs and a small fallback palette. It is an approximation. Kind 8 uses 219-byte records starting at +5 with description at entry +0, name at +82, signed pattern count at +93 and f32s at +104. Renderers can draw simple alternating dash/gap patterns. Complex patterns, external fonts and symbol shapes need more evidence. Kinds 11 and 12 store a u32 count at +5 and 80-byte name slots at +9.
+For producers 8.0 and later, bit 0 of the layer flags is read as the display state at the time of saving and exposed as `visible`. It is provisional and rests on the embedded previews of two drawings, which leave out the layers that have the bit clear. A one-layer export has the bit clear in its only layer, and its preview shows more than the file contains, so that file does not settle anything. For older and unnamed producers `visible` is null. Every layer of the 5.2 and 7.6 samples has the bit set. The 5.1 sample has it clear in every layer that carries geometry, and its preview does not match its geometry. Bit 1 is clear in all layers of the corpus. The other bits differ between layers and are not interpreted. See the [layer checks](VALIDATION.md#corpus-observations).
+
+Named block `LEX.ST2` contains a count at +20 and 256-byte entries. RGB triples start at +79 with stride 256. Explicit layer RGB has priority. Entity palette lookup uses consistent color index/RGB pairs and a fallback palette. It is an approximation.
+
+The fallback palette holds only entries with evidence in layer tables, where a layer pairs a color index with an RGB. Indices 1 to 16 are the first row. For rows 1 to 5 and columns 1 to 5, 9 and 10, index `16 × row + column` is the first-row color of the column multiplied by `(255 − 36 × row) / 255`. Thirteen of these 35 entries occur exactly in layer tables, at least one in each of those rows and columns. The others follow the same rule. Indices 32, 48, 64 and 80 are the grays 102, 153, 204 and 255. Indices 24, 102, 110, 121, 122, 164, 250 and 251 carry a color that layers of two or more publishers share. Such a color can also be a common layer color near the entry, because a layer with a color of its own carries the index of a nearby entry, for example index 4 with (255, 4, 0). A pair seen with only one publisher is not taken as an entry. Every other index has no entry. An entity with such an index keeps the color of its layer and exporters count it as `unmapped_color`.
+
+Kind 8 uses 219-byte records starting at +5 with description at entry +0, name at +82, signed pattern count at +93 and f32s at +104. Renderers can draw simple alternating dash/gap patterns. Complex patterns, external fonts and symbol shapes need more evidence. Kinds 11 and 12 store a u32 count at +5 and 80-byte name slots at +9.
 
 ## Geometry
 
@@ -85,7 +91,7 @@ The class and key can be empty or repeated. `@TAB` followed by decimal digits gr
 | 14 | Empty marker | Only the 86-byte kind-21 form with +5 and +6 both 14 and +7 through the end all zero is skipped. Other forms are unknown. |
 | 15 | Smart object | Scale and rotation as f32 values at P and P+4. The supported attribute families are described below. |
 
-For type 7, bit 0 closes a ring. Equal first and last XY also close a path of at least three vertices. The reader does not prepend the common position or add an endpoint. Bit 1 is a fill hint. For the synthetic GIS variant the label starts one byte later. Kind 33 extensions with a matching nested length, matching type at +9 and zero at +10 can carry a Pascal string at +11. It replaces a short point/path label or appends to text. Binary extensions remain accessible separately.
+For type 7, bit 0 closes a ring. Equal first and last XY also close a path of at least three vertices. The reader does not prepend the common position or add an endpoint. Bit 1 is a fill hint. It does not decide alone whether the area is painted. In one drawing every closed path carries it and the preview has almost no opaque pixel inside them, while two other previews have opaque interiors for part of the marked paths. No layer or record field was found that separates the two. For the synthetic GIS variant the label starts one byte later. Kind 33 extensions with a matching nested length, matching type at +9 and zero at +10 can carry a Pascal string at +11. It replaces a short point/path label or appends to text. Binary extensions remain accessible separately.
 
 `path_value` preserves the finite value at P+19, including zero. Non-finite values are exposed as null and remain in the raw record. The [Netcad object property guide](https://wiki.netcad.com.tr/spaces/flyingpdf/pdfpageexport.action?pageId=218041782#page=4) describes a separate *Tapu Alanı* field. A relationship with P+19 is plausible for parcels but remains unconfirmed. The same slot carries nonzero values on some open lines. The reader calculates `length_xy` from successive vertices, including the closing edge of polygons, and `area_xy` from the absolute signed area of the polygon ring. These quantities refer to the source plane and ignore Z. Self-intersections can cancel. No topology repair or registry lookup is performed.
 

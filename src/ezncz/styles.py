@@ -9,8 +9,12 @@ from .model import Layer, LineStyle
 
 RGB = tuple[int, int, int]
 
-# The first indices match the corresponding entries in the observed LEX.ST2
-# tables. The fallback is only used when the drawing does not supply an RGB.
+# Indices 1-16 match the corresponding entries in the observed LEX.ST2 tables.
+# Indices 17-95 hold darker rows of seven of those colors and a gray column.
+# Eight higher indices hold a color that layers of two or more publishers
+# share. An index without an entry is unknown. See "Header and layers" in
+# docs/NCZ_FORMAT.md. The fallback is only used when the drawing does not
+# supply an RGB.
 _PALETTE: dict[int, RGB] = {
     int(key): (r, g, b)
     for key, (r, g, b) in json.loads(

@@ -40,9 +40,13 @@ class Header:
 
 @dataclass(frozen=True, slots=True)
 class Layer:
+    """visible is the display state when the drawing was saved: bit 0 of the
+    flags for 8.x producers, None where its meaning is not established."""
+
     id: int
     name: str
     flags: int
+    visible: bool | None
     color_index: int | None
     line_style: int | None
     rgb: tuple[int, int, int] | None

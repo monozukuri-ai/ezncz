@@ -104,6 +104,11 @@ pub struct Layer {
     pub id: u16,
     pub name: String,
     pub flags: u32,
+    /// Whether the layer was displayed when the drawing was saved: bit 0 of
+    /// `flags`, for 8.x producers. None for older and unnamed producers,
+    /// where the meaning of the bit is not established (see "Header and
+    /// layers" in docs/NCZ_FORMAT.md).
+    pub visible: Option<bool>,
     pub color_index: Option<u16>,
     pub line_style: Option<u16>,
     pub rgb: Option<[u8; 3]>,
